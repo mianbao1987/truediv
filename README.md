@@ -2,7 +2,7 @@ English | [Português](README.pt-BR.md) | [日本語](README.ja.md)
 
 # TrueDiv
 
-[简体中文 · 国服结算](docs/cn.md) · This fork adds an optional CN reporting CLI. Only its explicit `refresh` command contacts poecurrency.top for season and price data. Reports, screenshots and database reads stay local. The desktop app is unchanged.
+[简体中文 · 国服结算](docs/cn.md) · The separate [CN desktop preview](docs/cn-desktop.md) and CLI read locally. The desktop watches new area events, samples controller shortcuts and reads visible inventory pixels in memory while tracking. Settings, quotes and sessions remain under %APPDATA%/TrueDivCN after uninstall. Manual refresh or opt-in hourly refresh fetches public season and price data from poecurrency.top. No screenshots, logs or ledger data are uploaded.
 
 Free, local **per-map loot and profit tracker** for **Path of Exile 2** on Windows. It reads your inventory from the
 screen before and after a map and shows what came in, what it is worth and what is left after the entry cost.

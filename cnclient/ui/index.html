@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:"
+    />
+    <title>TrueDiv 国服 · 刷图账本</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg width="37" height="37" viewBox="0 0 40 40" fill="none">
+          <path fill="#6de0bf" d="M20 1 37 11 32 28 20 39 8 28 3 11z" />
+          <path
+            d="M3 11h34M20 1l-8 10 8 28 8-28z"
+            stroke="#112c29"
+            stroke-width="2"
+          /></svg
+        >TrueDiv <b>国服</b>
+      </div>
+      <nav>
+        <button class="active" data-view="ledger">刷图账本</button
+        ><button data-view="prices">通货行情</button
+        ><button data-view="settings">识别与设置</button>
+      </nav>
+      <small id="connection">正在启动引擎…</small>
+    </header>
+    <main>
+      <section id="ledger">
+        <div class="row">
+          <div>
+            <p id="session">当前场次</p>
+            <h1 id="clock">00:00:00</h1>
+          </div>
+          <div class="actions">
+            <button id="export">导出</button><button id="fresh">新场次</button
+            ><button class="primary" id="start" disabled>▶　开始记账</button>
+          </div>
+        </div>
+        <div class="summary">
+          <article class="accent">
+            <p>整场净时薪 <em>D/h</em></p>
+            <strong id="rate">—</strong
+            ><small id="maprate">图内净时薪　—</small>
+          </article>
+          <article>
+            <p>已估净收益 <em>D</em></p>
+            <strong id="net">—</strong><small id="gross">通货估值　—</small>
+          </article>
+          <article>
+            <p>已结算地图 <em>张</em></p>
+            <strong id="maps">0</strong><small id="avg">平均用时　—</small>
+          </article>
+          <article>
+            <p>总成本 <em>崇高石</em></p>
+            <strong id="cost">0</strong><small id="per">未配置地图成本</small>
+          </article>
+        </div>
+        <div class="panel live">
+          <div>
+            <i id="dot"></i><b id="stage">准备记账</b><span id="mode"></span>
+          </div>
+          <button id="config">配置识别　›</button>
+          <p id="guide">首次使用请先选择游戏日志或手动模式</p>
+          <small id="track"></small>
+        </div>
+        <div class="row records">
+          <h2>逐图记录</h2>
+          <small id="warnings"></small><button id="market">查看行情　›</button>
+        </div>
+        <div class="panel table">
+          <table>
+            <thead>
+              <tr>
+                <th>地图 / 进入时间</th>
+                <th>用时</th>
+                <th>新增通货</th>
+                <th>成本 E</th>
+                <th>净额 D</th>
+                <th>状态</th>
+              </tr>
+            </thead>
+            <tbody id="lines"></tbody>
+          </table>
+          <div class="empty" id="empty">
+            <b>本场还没有地图</b>
+            <p>开始记账后，在藏身处打开背包，回城后先读包再存仓。</p>
+          </div>
+        </div>
+        <p class="caption">
+          按背包净增量估值，待估物品不计收入。点击记录可以复核数量与成本。
+        </p>
+      </section>
+      <section id="prices" hidden>
+        <div class="row">
+          <div>
+            <p>国服 · POE2</p>
+            <h2>通货行情</h2>
+          </div>
+          <button id="refresh" class="primary">刷新国服行情</button>
+        </div>
+        <div class="panel priceInfo">
+          <b id="ratio">暂无行情</b>
+          <p id="date"></p>
+          <small id="marketError"></small>
+        </div>
+        <div class="row">
+          <input
+            id="query"
+            type="search"
+            placeholder="搜索名称或物品 ID"
+          /><small id="total"></small>
+        </div>
+        <div class="panel table">
+          <table>
+            <thead>
+              <tr>
+                <th>物品</th>
+                <th>本地 ID</th>
+                <th>崇高石 E</th>
+                <th>神圣石 D</th>
+              </tr>
+            </thead>
+            <tbody id="priceRows"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="settings" hidden>
+        <div class="row">
+          <h2>识别与设置</h2>
+          <div class="actions">
+            <button id="folder">打开数据目录</button
+            ><button id="save" class="primary">保存设置</button>
+          </div>
+        </div>
+        <div class="columns">
+          <div class="panel box">
+            <h3>地图与背包</h3>
+            <label>国服 Client.txt 日志</label>
+            <div class="actions">
+              <input
+                id="log"
+                readonly
+                placeholder="未选择 · 手动进出图"
+              /><button id="choose">选择</button
+              ><button id="clear">清除</button>
+            </div>
+            <p>
+              选择游戏安装目录 logs 下的
+              Client.txt，按区域切换自动计时、同图重进不重复扣费。不选日志时用快捷键分别读取进图前和回城后的背包。
+            </p>
+            <label>背包布局</label
+            ><select id="pad">
+              <option value="pad">手柄布局</option>
+              <option value="mouse">键鼠布局</option>
+            </select>
+            <label class="check"
+              ><input type="checkbox" id="shortcut" />启用手柄双击右摇杆 R3
+              读包</label
+            >
+            <p>
+              识别 XInput 手柄。与查价器按键冲突时可关闭。F8
+              也能读包。先保存设置，切回游戏打开背包，按 F9 或同时按住 L3 和 R3
+              约 1.2 秒，框选完整的 12 × 5 格子。
+            </p>
+            <div class="row">
+              <small id="boxStatus"></small
+              ><button id="reset">恢复默认区域</button>
+            </div>
+          </div>
+          <div class="panel box">
+            <h3>每图成本</h3>
+            <p>全部按崇高石填写，未使用的石板填 0。对下一张新地图生效。</p>
+            <div class="costgrid">
+              <span>项目</span><span>单价 E</span><span>使用次数</span>
+              <span>引路石与洗图</span
+              ><input type="number" min="0" step="any" id="waystone" /><span
+                >每图一次</span
+              >
+              <span>石板 1</span
+              ><input type="number" min="0" step="any" id="p0" /><input
+                type="number"
+                min="1"
+                id="n0"
+              />
+              <span>石板 2</span
+              ><input type="number" min="0" step="any" id="p1" /><input
+                type="number"
+                min="1"
+                id="n1"
+              />
+              <span>石板 3</span
+              ><input type="number" min="0" step="any" id="p2" /><input
+                type="number"
+                min="1"
+                id="n2"
+              />
+            </div>
+            <label class="check"
+              ><input id="online" type="checkbox" />每小时刷新国服行情</label
+            >
+            <p>
+              仅访问 poecurrency.top
+              的公开行情。截图只在内存中处理。记录和配置保存在本机，程序不会自动按键。
+            </p>
+          </div>
+        </div>
+        <p class="caption">
+          TrueDiv 国服测试版
+          0.1.0　·　建议无边框窗口模式　·　切换布局或日志前请先停止记账
+        </p>
+      </section>
+    </main>
+    <dialog id="review">
+      <div class="row">
+        <h2 id="title"></h2>
+        <button id="close">关闭</button>
+      </div>
+      <p id="flags"></p>
+      <div id="items"></div>
+      <div class="actions add">
+        <select id="addItem"></select
+        ><button id="plus">添加通货</button>
+      </div>
+      <div class="row">
+        <label
+          >本图成本 E　<input
+            type="number"
+            min="0"
+            step="any"
+            id="editCost" /></label
+        ><button id="confirm" class="primary">确认修正</button>
+      </div>
+    </dialog>
+    <div id="toast" hidden></div>
+    <script src="app.js"></script>
+  </body>
+</html>
