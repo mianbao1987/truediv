@@ -1,0 +1,18 @@
+{
+  "season": "conquerors_of_wraeclast",
+  "seconds": 600,
+  "costs": [
+    {"kind":"manual","label":"引路石和洗图","price":12,"unit":"ex"},
+    {"kind":"tablet","label":"传奇板","price":60,"unit":"ex","uses":5},
+    {"kind":"tablet","label":"黄板","price":20,"unit":"ex","uses":5,"quantity":2}
+  ],
+  "maps": [
+    {"name":"示例 A","seconds":240,"trips":[
+      {"before":{"exalted":5},"after":{"exalted":11,"chaos":2}},
+      {"before":{},"after":{"chance":1,"breach-splinter":12}}
+    ]},
+    {"name":"示例 B","seconds":240,"trips":[
+      {"before":{},"after":{"exalted":8,"vaal":2,"breach-splinter":16}}
+    ]}
+  ]
+}

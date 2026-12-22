@@ -2,6 +2,8 @@
 
 # TrueDiv
 
+[简体中文 · 国服结算](docs/cn.md) · Este fork inclui uma ferramenta opcional para a China. Só o comando `refresh` consulta a temporada e os preços em poecurrency.top. Relatórios, capturas e leituras do banco ficam locais. O aplicativo de desktop não muda.
+
 Tracker gratuito e local de **loot e lucro por mapa** para **Path of Exile 2**, no Windows. Ele lê o inventário pela
 tela antes e depois do mapa e mostra o que entrou, quanto vale e quanto sobrou depois do custo de entrada.
 

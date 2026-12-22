@@ -1,0 +1,26 @@
+{
+  "season": "conquerors_of_wraeclast",
+  "costs": [
+    {
+      "kind": "manual",
+      "label": "引路石和洗图",
+      "price": 12,
+      "unit": "ex"
+    },
+    {
+      "kind": "tablet",
+      "label": "传奇板",
+      "price": 60,
+      "unit": "ex",
+      "uses": 5
+    },
+    {
+      "kind": "tablet",
+      "label": "黄板",
+      "price": 20,
+      "unit": "ex",
+      "uses": 5,
+      "quantity": 2
+    }
+  ]
+}
